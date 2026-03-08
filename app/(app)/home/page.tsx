@@ -34,38 +34,42 @@ export default async function HomePage() {
   if (user) {
     displayName = user.user_metadata?.display_name ?? user.email?.split('@')[0] ?? 'Runner'
 
-    const [{ data: recent }, { data: weekly }] = await Promise.all([
-      supabase
-        .from('runs')
-        .select('id, type, date, duration, distance, unit, pace, journal_entries(feel)')
-        .eq('user_id', user.id)
-        .eq('deleted', false)
-        .order('date', { ascending: false })
-        .limit(5),
-      supabase
-        .from('runs')
-        .select('distance, unit, date')
-        .eq('user_id', user.id)
-        .eq('deleted', false)
-        .gte('date', getWeekStart()),
-    ])
+    const { data: recentRaw } = await supabase
+      .from('runs')
+      .select('id, type, date, duration, distance, unit, pace, journal_entries(feel)')
+      .eq('user_id', user.id)
+      .eq('deleted', false)
+      .order('date', { ascending: false })
+      .limit(5)
 
-    recentRuns = recent ?? []
-    weeklyRuns = weekly?.length ?? 0
-    weeklyMiles = (weekly ?? []).reduce((sum, r) => {
+    const { data: weeklyRaw } = await supabase
+      .from('runs')
+      .select('distance, unit, date')
+      .eq('user_id', user.id)
+      .eq('deleted', false)
+      .gte('date', getWeekStart())
+
+    type WeeklyRow = { distance: number | null; unit: string; date: string }
+    type DateRow = { date: string }
+
+    recentRuns = (recentRaw ?? []) as any[]
+    const weekly = (weeklyRaw ?? []) as WeeklyRow[]
+    weeklyRuns = weekly.length
+    weeklyMiles = weekly.reduce((sum, r) => {
       const d = r.distance ?? 0
       return sum + (r.unit === 'km' ? d * 0.621371 : d)
     }, 0)
 
     // Simple streak: count consecutive days with runs up to today
-    const { data: allDates } = await supabase
+    const { data: allDatesRaw } = await supabase
       .from('runs')
       .select('date')
       .eq('user_id', user.id)
       .eq('deleted', false)
       .order('date', { ascending: false })
 
-    if (allDates && allDates.length > 0) {
+    const allDates = (allDatesRaw ?? []) as DateRow[]
+    if (allDates.length > 0) {
       const days = new Set(allDates.map(r => r.date.slice(0, 10)))
       let check = new Date()
       while (days.has(check.toISOString().slice(0, 10))) {
