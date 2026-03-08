@@ -1,0 +1,64 @@
+.main {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 40px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Decorative blobs */
+.bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob1 {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(91,164,207,0.18), transparent 70%);
+  filter: blur(40px);
+}
+
+.blob2 {
+  position: absolute;
+  bottom: -100px;
+  left: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 60%, rgba(91,164,207,0.10), transparent 70%);
+  filter: blur(50px);
+}
+
+/* Logo */
+.logoWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+  animation: var(--anim-fade-up);
+}
+
+.logoIcon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.logoText {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}

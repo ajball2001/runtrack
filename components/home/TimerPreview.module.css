@@ -1,0 +1,231 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px 20px 20px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  animation: var(--anim-fade-up);
+}
+
+.glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(91,164,207,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.typePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  background: var(--accent-dim);
+  color: var(--accent-dark);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.lapBadge {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.timer {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(3.4rem, 15vw, 4.8rem);
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1;
+  margin: 10px 0 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.statsRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.statVal {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-size: 0.7em;
+  font-weight: 400;
+}
+
+.statLabel {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.dot {
+  color: var(--border);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* Lap rows */
+.laps {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+}
+
+.lapRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lapRow:last-child {
+  border-bottom: none;
+}
+
+.fastest {
+  background: rgba(91,164,207,0.08);
+}
+
+.fastest .lapTime {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lapNum {
+  color: var(--text-muted);
+  font-weight: 500;
+  min-width: 48px;
+}
+
+.lapTime {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.lapSplit {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+.lapTag {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.tagFast {
+  background: rgba(91,164,207,0.18);
+  color: var(--accent-dark);
+}
+
+.tagSlow {
+  background: rgba(255,180,0,0.18);
+  color: #b87a00;
+}
+
+.lapTagBlank {
+  width: 52px;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btnLap {
+  flex: 1;
+  padding: 12px;
+  background: var(--bg-card);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  transition: background 0.15s, transform 0.1s;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnLap:hover {
+  background: var(--surface);
+  transform: scale(0.98);
+}
+
+.btnRun {
+  flex: 2;
+  padding: 14px;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(91,164,207,0.4);
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnRun:hover {
+  background: var(--accent-dark);
+  transform: scale(0.98);
+}
+
+.btnStop {
+  flex: 1;
+  padding: 12px;
+  background: rgba(220,60,60,0.1);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #c04040;
+  border: 1px solid rgba(220,60,60,0.2);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

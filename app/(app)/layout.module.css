@@ -1,0 +1,16 @@
+.appShell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.content {
+  flex: 1;
+  padding-top: 64px;   /* height of top nav */
+  padding-bottom: 80px; /* height of bottom nav */
+  overflow-y: auto;
+}
